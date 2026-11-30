@@ -6,9 +6,16 @@
     xmlns:local="clr-namespace:Lab5.StudentGradesMAUI"
     Title="Lab5.StudentGradesMAUI">
 
-    <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
+    <TabBar>
+        <ShellContent
+            Title="Students"
+            ContentTemplate="{DataTemplate local:MainPage}"
+            Route="MainPage" />
+
+        <ShellContent
+            Title="Grades"
+            ContentTemplate="{DataTemplate local:GradesPage}"
+            Route="GradesPage" />
+    </TabBar>
 
 </Shell>

@@ -17,6 +17,16 @@
                 Style="{StaticResource Headline}"
                 SemanticProperties.HeadingLevel="Level1" />
 
+            <StackLayout Orientation="Horizontal">
+                <Label Text="Code:" VerticalTextAlignment="Center"/>
+                <Entry Margin="10,0,0,0" VerticalTextAlignment="Center" Width="300" Text="{Binding SearchCode, Mode=TwoWay}"></Entry>
+                <Label Text="Name:" VerticalTextAlignment="Center"/>
+                <Entry Margin="10,0,0,0" VerticalTextAlignment="Center" Width="300" Text="{Binding SearchName, Mode=TwoWay}"></Entry>
+                <Label Text="Surname:" VerticalTextAlignment="Center"/>
+                <Entry Margin="10,0,0,0" VerticalTextAlignment="Center" Width="300" Text="{Binding SearchSurname, Mode=TwoWay}"></Entry>
+                <Button Margin="10,0,0,0" VerticalOptions="Center" Text="Search" Command="{Binding SearchCommand}"></Button>
+            </StackLayout>
+
             <Button
                 x:Name="CounterBtn"
                 Text="Refresh data" 
@@ -25,7 +35,9 @@
                 HorizontalOptions="Fill" />
 
             <CollectionView x:Name="Lv1"
-                            ItemsSource="{Binding Students}">
+                            ItemsSource="{Binding Students}"
+                            SelectionMode="Single"
+                            SelectedItem="{Binding SelectedStudent, Mode=TwoWay}">
                 <CollectionView.ItemTemplate>
                     <DataTemplate>
                         <StackLayout Orientation="Horizontal" Spacing="10" Margin="10">

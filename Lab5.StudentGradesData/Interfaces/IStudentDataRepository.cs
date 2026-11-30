@@ -6,6 +6,8 @@ namespace Lab5.StudentGradesData.Interfaces
     {
         Task<Student[]> GetListAsync();
 
+        Task<Student[]> SearchAsync(string? code, string? name, string? surname);
+
         Task<Grade[]> GetGradesAsync(int studentId);
     }
 }

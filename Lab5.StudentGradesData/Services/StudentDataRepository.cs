@@ -13,6 +13,12 @@ namespace Lab5.StudentGradesData.Services
             return results;
         }
 
+        public async Task<Student[]> SearchAsync(string? code, string? name, string? surname)
+        {
+            var results = await _studentApiClient.GetItemsAsync<Student>($"{StudentApiConstants.StudentsUrl}/Search?code={code}&name={name}&surname={surname}");
+            return results;
+        }
+
         public async Task<Grade[]> GetGradesAsync(int studentId)
         {
             var results = await _studentApiClient.GetItemsAsync<Grade>($"{StudentApiConstants.StudentsUrl}/{studentId}/grades");

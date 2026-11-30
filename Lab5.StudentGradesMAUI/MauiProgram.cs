@@ -23,6 +23,9 @@ namespace Lab5.StudentGradesMAUI
 
             builder.Services.AddSingleton<MainPageViewModel>();
             builder.Services.AddSingleton<MainPage>();
+            builder.Services.AddSingleton<GradesPageViewModel>();
+            builder.Services.AddSingleton<GradesPage>();
+
 
 #if DEBUG
             builder.Logging.AddDebug();
